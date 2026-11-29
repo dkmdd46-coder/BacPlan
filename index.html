@@ -65,7 +65,7 @@ input,select{font:inherit;color:var(--fg);background:var(--card);border:1px soli
 var KEY="bp1",S=null,seg=0,tmr=null,secs=0,rst=false;
 var SUBJ=["Maths","Physique","Chimie","Français","Anglais","Philosophie","Économie"];
 var OFF=[1,3,7,14],DN=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
-var VER=7,UNL=0,SED=0,SUNP=0,PK="sm",LIB=0,PKD=null,CH=-1,SEC=-1,LERR=0,ADDED=-1;
+var VER=8,UNL=0,SED=0,SUNP=0,PK="sm",LIB=0,PKD=null,CH=-1,SEC=-1,LERR=0,ADDED=-1;
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
 function TPL(id){var Z={sm:["Maths","Physique","Chimie","Français","Anglais","Philosophie","Économie"],se:["SVT","Physique","Chimie","Maths","Français","Anglais","Philosophie"],ss:["Économie","Histoire-Géo","Philosophie","Maths","Français","Anglais","Sociologie"]}[id],out=[];
  for(var i=0;i<7;i++){var L=[];
@@ -115,7 +115,7 @@ function sup(h){return h.replace(/\^\(([^)]*)\)/g,"<sup>$1</sup>").replace(/\^([
 function vRev(){if(LIB)return sup(vLib());var tk=K(new Date()),L=[];
  S.rap.forEach(function(r,i){var ix=r.s.indexOf(0),d=null;if(ix>=0){d=D0(r.d);d.setDate(d.getDate()+OFF[ix])}L.push({r:r,i:i,ix:ix,k:d?K(d):"9"})});
  L.sort(function(a,b){return a.k<b.k?-1:1});
- var o='<h2>Bibliothèque</h2><div class="card"><div class="row sp"><div><b>Maths · Programme TSM</b><div class="mut">16 chapitres dans l’ordre de ton programme · 5 déjà rédigés</div></div><button class="btn" data-a="lib">Ouvrir</button></div></div><h2>Ajouter une leçon étudiée</h2><div class="card"><div class="g2"><select id="rm">'+SUBJ.map(function(s){return"<option>"+s+"</option>"}).join("")+'</select><input id="rl" placeholder="Leçon"></div><button class="btn" data-a="radd">Ajouter</button></div><h2>Rappels à faire (cahier fermé d’abord)</h2>';
+ var o='<h2>Bibliothèque</h2><div class="card"><div class="row sp"><div><b>Maths · Programme TSM</b><div class="mut">15 chapitres dans l’ordre de ton programme · 8 déjà rédigés</div></div><button class="btn" data-a="lib">Ouvrir</button></div></div><h2>Ajouter une leçon étudiée</h2><div class="card"><div class="g2"><select id="rm">'+SUBJ.map(function(s){return"<option>"+s+"</option>"}).join("")+'</select><input id="rl" placeholder="Leçon"></div><button class="btn" data-a="radd">Ajouter</button></div><h2>Rappels à faire (cahier fermé d’abord)</h2>';
  if(!L.length)o+='<div class="card mut">Étudie une leçon, ajoute-la ici : BacPlan te dit quand la réviser (J+1, J+3, J+7, J+14).</div>';
  L.forEach(function(x){var r=x.r,due=x.ix>=0&&x.k<=tk,late=x.ix>=0&&x.k<tk;
   o+='<div class="card"><div class="row sp"><b>'+(r.l||"Leçon")+'</b><span class="chip" style="background:var(--nc);color:var(--fg)">'+r.m+'</span></div>';
