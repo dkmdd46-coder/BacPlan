@@ -1,0 +1,6 @@
+var C="bacplan-v10",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","pack-maths-terminale.json"];
+self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(F.map(function(u){return c.add(u).catch(function(){})}))}));self.skipWaiting()});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=C}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
+self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);if(r.method!="GET"||u.origin!=location.origin||u.searchParams.has("chk"))return;
+ e.respondWith(caches.open(C).then(function(c){return c.match(r,{ignoreSearch:true}).then(function(hit){var net=fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res}).catch(function(){return null});if(hit){e.waitUntil(net);return hit}return net.then(function(res){return res||c.match("index.html")||c.match("./")})})}))});
+self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(clients.matchAll({type:"window"}).then(function(l){return l.length?l[0].focus():clients.openWindow("./")}))});
